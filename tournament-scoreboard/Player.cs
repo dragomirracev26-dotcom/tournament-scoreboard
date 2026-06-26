@@ -4,10 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using System;
-
-using System;
-
 class Player
 {
     public string Name;
@@ -35,7 +31,7 @@ class Player
     {
         if (IsActive)
         {
-            Console.WriteLine(" " + Name + " — Score: " + Score + " 🟢 Active");
+            Console.WriteLine(" " + Name + " — Score: " + Score + "  Active");
         }
         else
         {

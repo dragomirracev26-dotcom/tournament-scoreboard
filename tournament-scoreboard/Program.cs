@@ -22,7 +22,8 @@ class Program
             Console.WriteLine("2. Show all players");
             Console.WriteLine("3. Add score to a player");
             Console.WriteLine("4. Show only active players");
-            Console.WriteLine("5. Exit");
+            Console.WriteLine("5. Eliminate a player");
+            Console.WriteLine("6. Exit");
             Console.Write("Choose an option: ");
 
             string choice = Console.ReadLine();
@@ -115,6 +116,30 @@ class Program
                     break;
 
                 case "5":
+                    if (players.Count == 0)
+                    {
+                        Console.WriteLine("No players yet. Add one first!");
+                    }
+                    else
+                    {
+                        Console.Write("Enter the player number to eliminate: ");
+                        int playerNumber = int.Parse(Console.ReadLine());
+
+                        int index = playerNumber - 1;
+
+                        if (index >= 0 && index < players.Count)
+                        {
+                            players[index].Eliminate();
+                            Console.WriteLine(players[index].Name + " has been eliminated!");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid player number!");
+                        }
+                    }
+                    break;
+
+                case "6":
                     Console.WriteLine("Goodbye!");
                     running = false;
                     break;
